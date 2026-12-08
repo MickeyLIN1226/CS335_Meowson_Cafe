@@ -1,0 +1,28 @@
+{
+  "name": "cs335_meowson_cafe",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MickeyLIN1226/CS335_Meowson_Cafe.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MickeyLIN1226/CS335_Meowson_Cafe/issues"
+  },
+  "homepage": "https://github.com/MickeyLIN1226/CS335_Meowson_Cafe#readme",
+  "dependencies": {
+    "body-parser": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.3"
+  }
+}
