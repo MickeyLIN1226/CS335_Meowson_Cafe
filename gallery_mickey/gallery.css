@@ -1,0 +1,272 @@
+.cats-page {
+  --cats-background: #fff9f5;
+  --cats-surface: #ffffff;
+  --cats-text: #4b332b;
+  --cats-muted: #735d54;
+  --cats-border: #e8dcd4;
+  --cats-pink: #f9e6e9;
+  margin: 0;
+  background: var(--cats-background);
+  color: var(--cats-text);
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.cats-page *,
+.cats-page *::before,
+.cats-page *::after {
+  box-sizing: border-box;
+}
+
+.cats-page [hidden] {
+  display: none !important;
+}
+
+.cats-main {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.cats-header {
+  margin-bottom: 32px;
+}
+
+.cats-eyebrow,
+.cats-intro,
+.cats-gallery-intro,
+.cats-summary {
+  margin: 0;
+  color: var(--cats-muted);
+}
+
+.cats-title {
+  margin: 4px 0 12px;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.cats-section-title {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+}
+
+.cats-slideshow,
+.cats-card {
+  border: 1px solid var(--cats-border);
+  border-radius: 12px;
+  background: var(--cats-surface);
+}
+
+.cats-slideshow {
+  padding: 20px;
+}
+
+.cats-slide {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+
+.cats-photo {
+  overflow: hidden;
+  background: #f3eeea;
+  aspect-ratio: 4 / 3;
+}
+
+.cats-slide .cats-photo {
+  border-radius: 8px;
+}
+
+.cats-slide-image,
+.cats-card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.cats-page [data-cat-id="coco"] img {
+  object-position: center;
+}
+
+.cats-photo-error {
+  margin: 0;
+  padding: 24px;
+}
+
+.cats-slide-content,
+.cats-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cats-name {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.cats-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cats-tag {
+  padding: 4px 10px;
+  border-radius: 16px;
+  background: var(--cats-pink);
+  font-size: 0.875rem;
+}
+
+.cats-description,
+.cats-favorite {
+  margin: 0;
+}
+
+.cats-adopt-link,
+.cats-previous,
+.cats-next {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--cats-text);
+  border-radius: 6px;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.cats-adopt-link {
+  margin-top: auto;
+  background: var(--cats-text);
+  color: white;
+  text-decoration: none;
+}
+
+.cats-adopt-link:hover {
+  background: #35231e;
+}
+
+.cats-previous,
+.cats-next {
+  flex: 1;
+  background: var(--cats-surface);
+  color: var(--cats-text);
+}
+
+.cats-previous:hover,
+.cats-next:hover {
+  background: var(--cats-pink);
+}
+
+.cats-page a:focus-visible,
+.cats-page button:focus-visible {
+  outline: 3px solid var(--cats-text);
+  outline-offset: 3px;
+}
+
+.cats-slideshow-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cats-slide-counter {
+  order: -1;
+  width: 100%;
+  text-align: center;
+}
+
+.cats-gallery {
+  margin-top: 48px;
+}
+
+.cats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.cats-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cats-card-content {
+  flex: 1;
+  padding: 20px;
+}
+
+.cats-details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.cats-details dt,
+.cats-favorite,
+.cats-footer {
+  color: var(--cats-muted);
+}
+
+.cats-details dd {
+  margin: 0;
+}
+
+.cats-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cats-border);
+  font-size: 0.875rem;
+}
+
+.cats-footer a {
+  color: inherit;
+}
+
+@media (min-width: 640px) {
+  .cats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cats-slide-counter {
+    order: 0;
+    width: auto;
+  }
+
+  .cats-previous,
+  .cats-next {
+    flex: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .cats-main {
+    padding-top: 48px;
+  }
+
+  .cats-slide {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

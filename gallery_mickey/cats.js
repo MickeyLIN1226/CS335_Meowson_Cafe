@@ -1,0 +1,147 @@
+// These are fictional cafe profiles. Each photo keeps the same TheCatAPI image ID.
+module.exports = [
+  {
+    id: "mochi",
+    name: "Mochi",
+    sex: "Female",
+    age: "2 years",
+    breed: "Ragdoll",
+    personality: ["Gentle", "Affectionate", "Quiet"],
+    description: "Mochi likes to sit beside you while you read. Leave a little room on your chair and she'll make herself at home.",
+    favoriteThing: "A soft blanket by the window",
+    imageId: "oGefY4YoG",
+    imageUrl: "https://cdn2.thecatapi.com/images/oGefY4YoG.jpg"
+  },
+  {
+    id: "biscuit",
+    name: "Biscuit",
+    sex: "Male",
+    age: "3 years",
+    breed: "British Shorthair",
+    personality: ["Easygoing", "Independent", "Sweet"],
+    description: "Biscuit is happy to keep you company without much fuss. His favorite seat is wherever the afternoon sun lands.",
+    favoriteThing: "Long afternoon naps",
+    imageId: "s4wQfYoEk",
+    imageUrl: "https://cdn2.thecatapi.com/images/s4wQfYoEk.jpg"
+  },
+  {
+    id: "nelson",
+    name: "Teddy",
+    sex: "Male",
+    age: "4 years",
+    breed: "Maine Coon",
+    personality: ["Friendly", "Patient", "Sociable"],
+    description: "Teddy usually greets visitors before we do. He'll follow you to a table, then settle nearby to supervise.",
+    favoriteThing: "Being brushed behind his ears",
+    imageId: "OOD3VXAQn",
+    imageUrl: "https://cdn2.thecatapi.com/images/OOD3VXAQn.jpg"
+  },
+  {
+    id: "miso",
+    name: "Miso",
+    sex: "Male",
+    age: "1 year",
+    breed: "",
+    personality: ["Curious", "Playful", "Energetic"],
+    description: "Miso wants to know what's in every box. Bring out a feather wand and he'll forget about everything else.",
+    favoriteThing: "Chasing feather toys",
+    imageId: "akg",
+    imageUrl: "https://cdn2.thecatapi.com/images/akg.jpg"
+  },
+  {
+    id: "maple",
+    name: "Maple",
+    sex: "Female",
+    age: "5 years",
+    breed: "Persian",
+    personality: ["Calm", "Gentle", "Sleepy"],
+    description: "Maple takes her time getting to know people. Sit quietly with her and you might earn a spot in her nap schedule.",
+    favoriteThing: "Her favorite cushion",
+    imageId: "-Zfz5z2jK",
+    imageUrl: "https://cdn2.thecatapi.com/images/-Zfz5z2jK.jpg"
+  },
+  {
+    id: "luna",
+    name: "Luna",
+    sex: "Female",
+    age: "2 years",
+    breed: "",
+    personality: ["Shy at first", "Loyal", "Quiet"],
+    description: "Luna prefers a slow introduction. Once she trusts you, she'll sit close and give your hand a little nudge for more pets.",
+    favoriteThing: "A quiet corner with a familiar friend",
+    imageId: "c5u",
+    imageUrl: "https://cdn2.thecatapi.com/images/c5u.jpg"
+  },
+  {
+    id: "oliver",
+    name: "Oliver",
+    sex: "Male",
+    age: "3 years",
+    breed: "Norwegian Forest Cat",
+    personality: ["Adventurous", "Curious", "Relaxed"],
+    description: "Oliver watches the cafe from the highest shelf he can find. He comes down when there's a cardboard box to inspect.",
+    favoriteThing: "Climbing the cat tree",
+    imageId: "06dgGmEOV",
+    imageUrl: "https://cdn2.thecatapi.com/images/06dgGmEOV.jpg"
+  },
+  {
+    id: "tofu",
+    name: "Tofu",
+    sex: "Male",
+    age: "1 year",
+    breed: "Birman",
+    personality: ["Affectionate", "Gentle", "Sociable"],
+    description: "Tofu doesn't like to miss out. Whether you're reading or chatting, he'd like a seat next to you.",
+    favoriteThing: "Sitting beside his people",
+    imageId: "HOrX5gwLS",
+    imageUrl: "https://cdn2.thecatapi.com/images/HOrX5gwLS.jpg"
+  },
+  {
+    id: "pepper",
+    name: "Pepper",
+    sex: "Female",
+    age: "2 years",
+    breed: "",
+    personality: ["Outgoing", "Mischievous", "Cuddly"],
+    description: "Pepper will investigate your bag, say hello to your friends, and then try to borrow your lap. She loves a warm spot.",
+    favoriteThing: "Curling up in a warm blanket",
+    imageId: "9gu",
+    imageUrl: "https://cdn2.thecatapi.com/images/9gu.jpg"
+  },
+  {
+    id: "coco",
+    name: "Coco",
+    sex: "Female",
+    age: "3 years",
+    breed: "Snowshoe",
+    personality: ["Lively", "Clever", "Friendly"],
+    description: "Coco has figured out where we keep the toys. She likes a game before settling down to watch the birds outside.",
+    favoriteThing: "Solving treat puzzles",
+    imageId: "S1CN1w6Bt",
+    imageUrl: "https://cdn2.thecatapi.com/images/S1CN1w6Bt.jpg"
+  },
+  {
+    id: "nori",
+    name: "Nori",
+    sex: "Male",
+    age: "4 years",
+    breed: "Scottish Fold",
+    personality: ["Easygoing", "Quiet", "Affectionate"],
+    description: "Nori enjoys watching the room from a comfy chair. A gentle scratch under his chin is usually enough to get him purring.",
+    favoriteThing: "Chin scratches",
+    imageId: "ng1DD91yy",
+    imageUrl: "https://cdn2.thecatapi.com/images/ng1DD91yy.jpg"
+  },
+  {
+    id: "chai",
+    name: "Chai",
+    sex: "Female",
+    age: "8 months",
+    breed: "",
+    personality: ["Playful", "Curious", "Goofy"],
+    description: "Chai can turn a paper ball into an afternoon's entertainment. After a good play session, she falls asleep wherever she lands.",
+    favoriteThing: "Batting paper balls across the floor",
+    imageId: "MjA0NDg2Mw",
+    imageUrl: "https://cdn2.thecatapi.com/images/MjA0NDg2Mw.jpg"
+  }
+];
