@@ -9,6 +9,17 @@ app.set("view engine", "ejs");
 app.get("/", (req, res) => res.redirect("/cats"));
 app.use(galleryRoutes);
 
+
+//Menu
+app.use(express.static("menu_katherine"));
+app.use("/images", express.static("images"));
+
+app.get("/menu", (req, res) => {
+    res.render("../menu_katherine/menu");
+});
+
+
+
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).send("Sorry, we couldn't load the cats. Please try again.");
