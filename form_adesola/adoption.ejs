@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adoption Application</title>
+    <link rel="stylesheet" href="/adoption/adoption.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MeowsonCafe</h1>
+        <p>Give a furry friend their forever home!</p>
+    </header>
+
+    <main>
+        <h2>Cat Adoption Application</h2>
+        <p>Please complete the form below to apply for adoption.</p>
+
+        <form id="adoptionForm" action="/adopt" method="POST">
+
+            <fieldset class="form">
+
+            <legend>Personal Information</legend>
+
+            First Name
+            <input type="text" id="firstname" name="firstname" required>
+
+            Last Name
+            <input type="text" id="lastname" name="lastname" required>
+
+            <br><br>
+
+            Address
+            <input type="text" id="address" name="address" required>
+
+            <br>
+            <br>
+
+            Phone Number
+            <input id="phone" name="phone" required>
+
+            Email Address
+            <input type="email" id="email" name="email" required>
+
+            </fieldset>
+
+            <br>
+
+            <fieldset class="form">
+
+            <legend>Adoption Questions</legend>
+            <label for="visitedCafe">
+                Have you ever visited our cafe?
+            </label>
+
+            <select id="visitedCafe" name="visitedCafe" required>
+                <option value="">Select an answer</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <br>
+
+            <label for="reason">
+                Why do you want to adopt?<br>
+            </label>
+
+            <textarea
+                id="reason"
+                name="reason"
+                rows="10"
+                cols="50"
+            ></textarea>
+
+            <br>
+
+            <label for="catId">Which cat would you like to adopt?</label>
+
+            <input
+                type="text"
+                id="catName"
+                name="catName"
+                list="catOptions"
+                placeholder="Enter the cat's name"
+            >
+
+            <br>
+
+            <label for="catExperience">
+                Do you have experience with cats?
+            </label>
+
+            <select id="catExperience" name="catExperience" required>
+                <option value="">Select an answer</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="Some experience">Some experience</option>
+            </select>
+
+            </fieldset>
+
+            <br>
+
+            <button type="submit">
+                Submit Adoption Application
+            </button>
+
+        </form>
+    </main>
+
+    <script src="/adoption/adoption.js"></script>
+
+</body>
+</html>
