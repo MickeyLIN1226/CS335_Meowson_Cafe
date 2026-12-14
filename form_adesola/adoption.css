@@ -67,3 +67,22 @@ button {
 button:hover {
     background-color: rgb(241, 208, 232);
 }
+
+.form-error {
+    margin: 0 5px;
+    color: #8b1e2f;
+}
+
+.form-status {
+    margin: 24px 30px;
+    padding: 16px;
+    border: 1px solid #735d54;
+    border-radius: 10px;
+}
+
+#adoptionForm input,
+#adoptionForm select,
+#adoptionForm textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}

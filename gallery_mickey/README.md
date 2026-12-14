@@ -80,31 +80,14 @@ Each adoption link passes the selected cat's ID:
 The shared server displays the form at `GET /adoption`.
 The form submits to `POST /adopt`; this is a separate route, not the page URL.
 If the page path changes, update `adoptionFormPath` near the top of `routes.js`.
-The current form does not read `catId` yet. To preselect the cat, read
-`req.query.catId` in the form GET handler and find the matching cat.
-For a handler defined in the root server file:
-
-```js
-const cats = require("./gallery_mickey/cats");
-
-// Inside the existing form GET handler:
-const selectedCat = cats.find((cat) => cat.id === req.query.catId);
-
-if (req.query.catId && !selectedCat) {
-  return res.status(400).send("Unknown cat.");
-}
-```
-
-If your handler is in another teammate's folder, use
-`require("../gallery_mickey/cats")` instead.
-Pass `selectedCat` to your form view and preselect that cat.
-If no `catId` was supplied, let the visitor choose one.
-Include the chosen `catId` in the form submission and validate it again on POST.
+`form_adesola/routes.js` reads `catId` and preselects the matching cat.
+Without a `catId`, the visitor can choose one from the dropdown.
+The POST handler validates the chosen ID again and looks up the display name.
 
 Match cats by `id`, not their display name. Teddy's ID is still `nelson`.
-The form owner handles preselection, qualification rules, and MongoDB saves.
-The current shared server does not mount the form's `POST /adopt` handler yet.
-The Gallery link opens the form; it does not submit or save an application.
+The shared server now mounts the form's GET and POST routes.
+Set `MONGODB_URI` in the root `.env` to enable saves; see `form_adesola/README.md`.
+The Gallery link opens the form; it does not submit an application.
 
 ### Anyone reusing cat data
 
@@ -121,7 +104,8 @@ The response is an array. Each cat has `id`, `name`, `sex`, `age`, `breed`,
 `personality` is an array of tags. An unknown `breed` is an empty string.
 For example, Mochi has `id: "mochi"` and `adoptionUrl: "/adoption?catId=mochi"`.
 
-For server-side access, import `cats.js` using the paths shown above.
+For server-side access, use `require("./gallery_mickey/cats")` from the root server
+or `require("../gallery_mickey/cats")` from another teammate's folder.
 These saved profiles include photo URLs; `adoptionUrl` is added by the API route.
 
 ## Routes and limits
