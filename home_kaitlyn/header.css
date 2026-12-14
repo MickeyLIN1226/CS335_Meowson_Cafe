@@ -3,6 +3,10 @@
     padding: 0 20px;
 }
 
+body {
+  font-family: "Geist Pixel", sans-serif;
+}
+
 .nav-links {
     display: flex;
     flex-wrap: wrap;
