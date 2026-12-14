@@ -11,9 +11,11 @@
 }
 
 .nav-links a {
-    font-size: clamp(0.9rem, 1.8vw, 1.5rem);
+    font-size: clamp(1.2rem, 2vw, 2rem);
+    padding: 0px 20px;
     font-style: italic;
     color: #735d54;
+    text-decoration: none;
 }
 
 .nav-links a:hover {

@@ -3,6 +3,17 @@
     text-align: center;
 }
 
+.header {
+  background-image: url("/images/cat_background.jpg");
+  background-size: cover;
+  background-position: center;
+  min-height: 15vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin: 0 20px;
+}
+
 .navigation {
     text-align: center;
     margin-bottom: 30px;
