@@ -3,7 +3,7 @@ const path = require("node:path");
 const cats = require("./cats");
 
 const router = express.Router();
-const adoptionFormPath = "/adopt";
+const adoptionFormPath = "/adoption";
 
 async function getCats() {
   return Promise.all(cats.map(async (cat) => {

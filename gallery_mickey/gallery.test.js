@@ -34,7 +34,7 @@ test("gallery pages and API", async (t) => {
       assert.ok(cat.name && cat.sex && cat.age && cat.description && cat.favoriteThing);
       assert.equal(cat.personality.length, 3);
       assert.equal(cat.imageUrl, `https://cdn2.thecatapi.com/images/${cat.imageId}.png`);
-      assert.equal(cat.adoptionUrl, `/adopt?catId=${cat.id}`);
+      assert.equal(cat.adoptionUrl, `/adoption?catId=${cat.id}`);
     }
   });
 
@@ -46,7 +46,7 @@ test("gallery pages and API", async (t) => {
     assert.equal((html.match(/data-cat-slide role=/g) || []).length, 12);
     assert.equal((html.match(/aria-label="\d+ of 12: [^"]+" hidden/g) || []).length, 11);
     assert.ok(html.includes("data-previous-cat") && html.includes("data-next-cat"));
-    assert.ok(html.includes("/adopt?catId=mochi"));
+    assert.ok(html.includes("/adoption?catId=mochi"));
     assert.ok(html.includes("these are not real adoption listings"));
     assert.ok(html.includes("/gallery_mickey/gallery.css"));
     assert.ok(html.includes("/gallery_mickey/gallery.js"));
@@ -61,6 +61,15 @@ test("gallery pages and API", async (t) => {
     assert.ok((await script.text()).includes("function showCat"));
     const source = await realFetch(`${baseUrl}/gallery_mickey/routes.js`);
     assert.equal(source.status, 404);
+  });
+
+  await t.test("every gallery adoption link opens the team's form", async () => {
+    const result = await (await realFetch(`${baseUrl}/api/cats`)).json();
+    for (const cat of result) {
+      const response = await realFetch(`${baseUrl}${cat.adoptionUrl}`);
+      assert.equal(response.status, 200, cat.name);
+      assert.ok((await response.text()).includes('id="adoptionForm"'), cat.name);
+    }
   });
 
   for (const failure of ["network", "http", "json", "wrong ID", "unsafe URL"]) {
@@ -88,10 +97,10 @@ test("gallery pages and API", async (t) => {
     });
   }
 
-  await t.test("root redirects to the gallery", async () => {
+  await t.test("root redirects to the team's home page", async () => {
     const response = await realFetch(baseUrl, { redirect: "manual" });
     assert.equal(response.status, 302);
-    assert.equal(response.headers.get("location"), "/cats");
+    assert.equal(response.headers.get("location"), "/index");
   });
 });
 

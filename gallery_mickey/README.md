@@ -45,7 +45,7 @@ Express and EJS are already in `package.json`. No new dependency is needed.
 The router finds its own EJS file and serves its CSS and browser JavaScript.
 Your existing views folder and static-file setup can stay as they are.
 The current root `server.js` already mounts this router; add it only once.
-Use one main server and replace its temporary `/` redirect with the team's home page.
+Use one main server. The shared server already redirects `/` to the home page at `/index`.
 
 ### Home page or navigation owner
 
@@ -74,11 +74,14 @@ Photos fill their frames without stretching. Coco has a separate crop-position r
 Each adoption link passes the selected cat's ID:
 
 ```text
-/adopt?catId=mochi
+/adoption?catId=mochi
 ```
 
-If your form uses another path, change `adoptionFormPath` near the top of `routes.js`.
-In your existing form GET handler, read `req.query.catId` and find the matching cat.
+The shared server displays the form at `GET /adoption`.
+The form submits to `POST /adopt`; this is a separate route, not the page URL.
+If the page path changes, update `adoptionFormPath` near the top of `routes.js`.
+The current form does not read `catId` yet. To preselect the cat, read
+`req.query.catId` in the form GET handler and find the matching cat.
 For a handler defined in the root server file:
 
 ```js
@@ -99,8 +102,9 @@ If no `catId` was supplied, let the visitor choose one.
 Include the chosen `catId` in the form submission and validate it again on POST.
 
 Match cats by `id`, not their display name. Teddy's ID is still `nelson`.
-The form owner handles qualification rules and MongoDB saves.
-This folder does not implement `/adopt`; it returns 404 until the form is added.
+The form owner handles preselection, qualification rules, and MongoDB saves.
+The current shared server does not mount the form's `POST /adopt` handler yet.
+The Gallery link opens the form; it does not submit or save an application.
 
 ### Anyone reusing cat data
 
@@ -115,7 +119,7 @@ const cats = await response.json();
 The response is an array. Each cat has `id`, `name`, `sex`, `age`, `breed`,
 `personality`, `description`, `favoriteThing`, `imageId`, `imageUrl`, and `adoptionUrl`.
 `personality` is an array of tags. An unknown `breed` is an empty string.
-For example, Mochi has `id: "mochi"` and `adoptionUrl: "/adopt?catId=mochi"`.
+For example, Mochi has `id: "mochi"` and `adoptionUrl: "/adoption?catId=mochi"`.
 
 For server-side access, import `cats.js` using the paths shown above.
 These saved profiles include photo URLs; `adoptionUrl` is added by the API route.
