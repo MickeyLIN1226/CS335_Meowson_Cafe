@@ -7,6 +7,10 @@ body {
   font-family: "Geist Pixel", sans-serif;
 }
 
+button {
+     font-family: "Geist Pixel", sans-serif;
+}
+
 .nav-links {
     display: flex;
     flex-wrap: wrap;
