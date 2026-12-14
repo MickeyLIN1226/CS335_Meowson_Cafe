@@ -14,6 +14,10 @@ The root `server.js` starts the shared Express server.
 Mickey's cat gallery files are all in [`gallery_mickey/`](gallery_mickey/README.md).
 That folder includes the page, data, routes, CSS, JavaScript, and tests.
 
+Kaitlyn's home page, and css styling are under [`home_kaitlyn/`](home_kaitlyn).
+- includes header styling for each page
+- additional css styling for adoption page and titles for each section
+
 ## Gallery handoff
 
 The [gallery README](gallery_mickey/README.md#teammate-handoff) explains how to:
