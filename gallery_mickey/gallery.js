@@ -1,34 +1,31 @@
-const slideshow = document.querySelector("[data-cat-slideshow]");
+"use strict";
 
-if (slideshow) {
-  const slides = slideshow.querySelectorAll("[data-cat-slide]");
-  const counter = slideshow.querySelector("[data-slide-counter]");
-  let currentIndex = 0;
+const slides = document.querySelectorAll(".cats-slide");
+let currentIndex = 0;
 
-  function showCat(index) {
-    currentIndex = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      slide.hidden = i !== currentIndex;
-    });
-    const name = slides[currentIndex].querySelector(".cats-name").textContent;
-    counter.textContent = `${currentIndex + 1} / ${slides.length} — ${name}`;
-  }
+main();
 
-  slideshow.querySelector("[data-previous-cat]").addEventListener("click", () => {
-    showCat(currentIndex - 1);
-  });
-  slideshow.querySelector("[data-next-cat]").addEventListener("click", () => {
-    showCat(currentIndex + 1);
-  });
-  slideshow.querySelector("[data-slide-controls]").hidden = false;
+function main() {
+    document.querySelector("#previousButton").addEventListener("click", previousCat);
+    document.querySelector("#nextButton").addEventListener("click", nextCat);
+    showCat();
 }
 
-document.querySelectorAll(".cats-photo img").forEach((image) => {
-  function showPhotoError() {
-    image.hidden = true;
-    image.parentElement.querySelector("[data-photo-error]").hidden = false;
-  }
+function previousCat() {
+    currentIndex = (currentIndex + slides.length - 1) % slides.length;
+    showCat();
+}
 
-  image.addEventListener("error", showPhotoError);
-  if (image.complete && image.naturalWidth === 0) showPhotoError();
-});
+function nextCat() {
+    currentIndex = (currentIndex + 1) % slides.length;
+    showCat();
+}
+
+function showCat() {
+    slides.forEach((slide, index) => {
+        slide.hidden = index !== currentIndex;
+    });
+
+    const name = slides[currentIndex].querySelector(".cats-name").textContent;
+    document.querySelector("#slideCounter").textContent = `${currentIndex + 1} / ${slides.length} — ${name}`;
+}

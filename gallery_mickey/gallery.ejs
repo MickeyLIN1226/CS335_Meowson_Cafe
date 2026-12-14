@@ -18,7 +18,7 @@
   <header class="site_header">
     <nav class="nav-links">
       <a href="/" class="logo">
-        <img src="/images/meowsonCafeLogo.png">
+        <img src="/images/meowsonCafeLogo.png" alt="Meowson Cafe home">
       </a>
       <a href="/cats">Our Cats</a>
       <a href="/menu">Menu</a>
@@ -26,42 +26,36 @@
     </nav>
   </header>
 
+  <header class="cats-header">
+    <p>Meowson Cafe</p>
+    <h1>Meet Our Cats</h1>
+    <p>Grab a coffee and meet your purrfect match!</p>
+  </header>
 
   <main class="cats-main">
-    <header class="cats-header">
-      <br>
-      <p class="cats-eyebrow">Meowson Cafe</p>
-      <br>
-      <h1 class="cats-title">Meet Our Cats</h1>
-      <br>
-    </header>
-
-    <section class="cats-slideshow" data-cat-slideshow aria-label="Cat profiles" aria-roledescription="carousel">
-      <div class="cats-slides">
-        <% cats.forEach((cat, index) => { %>
-          <article class="cats-slide" data-cat-id="<%= cat.id %>" data-cat-slide role="group" aria-roledescription="slide" aria-label="<%= index + 1 %> of <%= cats.length %>: <%= cat.name %>" <%- index === 0 ? "" : "hidden" %>>
-            <div class="cats-photo">
-              <img class="cats-slide-image" src="<%= cat.imageUrl %>" alt="Portrait of <%= cat.name %>" width="300" loading="<%= index === 0 ? 'eager' : 'lazy' %>">
-              <p class="cats-photo-error" data-photo-error hidden>We're having trouble loading <%= cat.name %>'s photo.</p>
-            </div>
-            <div class="cats-slide-content">
-              <h2 class="cats-name"><%= cat.name %></h2>
-              <p class="cats-summary"><%= cat.sex %> · <%= cat.age %><% if (cat.breed) { %> · <%= cat.breed %><% } %></p>
-              <ul class="cats-tags" aria-label="Personality">
-                <% cat.personality.forEach((trait) => { %>
-                  <li class="cats-tag"><%= trait %></li>
-                <% }); %>
-              </ul>
-              <p class="cats-description"><%= cat.description %></p>
-              <a class="cats-adopt-link" href="<%= cat.adoptionUrl %>" aria-label="Apply to adopt <%= cat.name %>">Apply to adopt</a>
-            </div>
-          </article>
-        <% }); %>
-      </div>
-      <div class="cats-slideshow-controls" data-slide-controls hidden>
-        <button class="cats-previous" type="button" data-previous-cat aria-label="Show previous cat">Previous</button>
-        <span class="cats-slide-counter" data-slide-counter role="status" aria-live="polite" aria-atomic="true">1 / <%= cats.length %> — <%= cats[0].name %></span>
-        <button class="cats-next" type="button" data-next-cat aria-label="Show next cat">Next</button>
+    <section class="cats-slideshow" aria-label="Cat profiles">
+      <% cats.forEach((cat, index) => { %>
+        <article class="cats-slide" data-cat-id="<%= cat.id %>" <%- index === 0 ? "" : "hidden" %>>
+          <div class="cats-photo">
+            <img class="cats-slide-image" src="<%= cat.imageUrl %>" alt="Portrait of <%= cat.name %>" width="300" loading="<%= index === 0 ? 'eager' : 'lazy' %>">
+          </div>
+          <div class="cats-slide-content">
+            <h2 class="cats-name"><%= cat.name %></h2>
+            <p class="cats-summary"><%= cat.sex %> · <%= cat.age %><% if (cat.breed) { %> · <%= cat.breed %><% } %></p>
+            <ul class="cats-tags" aria-label="Personality">
+              <% cat.personality.forEach((trait) => { %>
+                <li class="cats-tag"><%= trait %></li>
+              <% }); %>
+            </ul>
+            <p class="cats-description"><%= cat.description %></p>
+            <a class="cats-adopt-link" href="<%= cat.adoptionUrl %>" aria-label="Apply to adopt <%= cat.name %>">Apply to adopt</a>
+          </div>
+        </article>
+      <% }); %>
+      <div class="cats-slideshow-controls">
+        <button id="previousButton" type="button">Previous</button>
+        <span id="slideCounter" role="status"></span>
+        <button id="nextButton" type="button">Next</button>
       </div>
     </section>
 
@@ -69,17 +63,16 @@
       <h2 id="gallery-title" class="cats-section-title">All cats</h2>
       <div class="cats-grid">
         <% cats.forEach((cat) => { %>
-          <article class="cats-card" id="cat-<%= cat.id %>" data-cat-id="<%= cat.id %>" aria-labelledby="name-<%= cat.id %>">
+          <article class="cats-card" data-cat-id="<%= cat.id %>" aria-labelledby="name-<%= cat.id %>">
             <div class="cats-photo">
               <img class="cats-card-image" src="<%= cat.imageUrl %>" alt="Portrait of <%= cat.name %>" width="240" loading="lazy">
-              <p class="cats-photo-error" data-photo-error hidden>We're having trouble loading <%= cat.name %>'s photo.</p>
             </div>
             <div class="cats-card-content">
               <h3 class="cats-name" id="name-<%= cat.id %>"><%= cat.name %></h3>
               <dl class="cats-details">
-                <dt>Sex</dt><dd class="cats-sex"><%= cat.sex %></dd>
-                <dt>Age</dt><dd class="cats-age"><%= cat.age %></dd>
-                <% if (cat.breed) { %><dt>Breed</dt><dd class="cats-breed"><%= cat.breed %></dd><% } %>
+                <dt>Sex</dt><dd><%= cat.sex %></dd>
+                <dt>Age</dt><dd><%= cat.age %></dd>
+                <% if (cat.breed) { %><dt>Breed</dt><dd><%= cat.breed %></dd><% } %>
               </dl>
               <ul class="cats-tags" aria-label="Personality">
                 <% cat.personality.forEach((trait) => { %>
@@ -96,8 +89,8 @@
     </section>
 
     <footer class="cats-footer">
-      <p class="cats-demo-note">These adoption listings are fictional.</p>
-      <p class="cats-photo-credit">Cat photos from <a href="https://thecatapi.com/">TheCatAPI</a>.</p>
+      <p>These adoption listings are fictional.</p>
+      <p>Cat photos from <a href="https://thecatapi.com/">TheCatAPI</a>.</p>
     </footer>
   </main>
 </body>
