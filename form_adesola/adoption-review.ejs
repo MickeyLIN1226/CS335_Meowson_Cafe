@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Review Adoption Application</title>
+    <link rel="stylesheet" href="/adoption/adoption.css">
+</head>
+
+<body>
+
+    <main class="info">
+        <h1>Your Adoption Application</h1>
+
+        <p><strong>Name:</strong> <%= application.name %></p>
+        <p><strong>Email:</strong> <%= application.email %></p>
+        <p><strong>Phone:</strong> <%= application.phone %></p>
+        <p><strong>Address:</strong> <%= application.address %></p>
+        <p><strong>Cat:</strong> <%= application.catName %></p>
+        <p><strong>Visited Cafe:</strong> <%= application.visitedCafe %></p>
+        <p><strong>Reason:</strong> <%= application.reason %></p>
+        <p><strong>Cat Experience:</strong> <%= application.catExperience %></p>
+
+        <a href="/cats">Back to our cats</a>
+    </main>
+
+</body>
+</html>
