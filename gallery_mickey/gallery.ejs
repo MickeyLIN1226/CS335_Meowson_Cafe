@@ -34,13 +34,9 @@
       <br>
       <h1 class="cats-title">Meet Our Cats</h1>
       <br>
-      <p class="cats-intro">Some are here for the cuddles. Some are here for the naps. Come find your favorite.</p>
-      <br>
     </header>
-    
 
-    <section class="cats-slideshow" data-cat-slideshow aria-labelledby="slideshow-title" aria-roledescription="carousel">
-      <h2 id="slideshow-title" class="cats-section-title">Say hello</h2>
+    <section class="cats-slideshow" data-cat-slideshow aria-label="Cat profiles" aria-roledescription="carousel">
       <div class="cats-slides">
         <% cats.forEach((cat, index) => { %>
           <article class="cats-slide" data-cat-id="<%= cat.id %>" data-cat-slide role="group" aria-roledescription="slide" aria-label="<%= index + 1 %> of <%= cats.length %>: <%= cat.name %>" <%- index === 0 ? "" : "hidden" %>>
@@ -49,7 +45,7 @@
               <p class="cats-photo-error" data-photo-error hidden>We're having trouble loading <%= cat.name %>'s photo.</p>
             </div>
             <div class="cats-slide-content">
-              <h3 class="cats-name"><%= cat.name %></h3>
+              <h2 class="cats-name"><%= cat.name %></h2>
               <p class="cats-summary"><%= cat.sex %> · <%= cat.age %><% if (cat.breed) { %> · <%= cat.breed %><% } %></p>
               <ul class="cats-tags" aria-label="Personality">
                 <% cat.personality.forEach((trait) => { %>
@@ -57,7 +53,7 @@
                 <% }); %>
               </ul>
               <p class="cats-description"><%= cat.description %></p>
-              <a class="cats-adopt-link" href="<%= cat.adoptionUrl %>" aria-label="See if you are qualified to adopt <%= cat.name %>">See if you are qualified</a>
+              <a class="cats-adopt-link" href="<%= cat.adoptionUrl %>" aria-label="Apply to adopt <%= cat.name %>">Apply to adopt</a>
             </div>
           </article>
         <% }); %>
@@ -70,8 +66,7 @@
     </section>
 
     <section class="cats-gallery" aria-labelledby="gallery-title">
-      <h2 id="gallery-title" class="cats-section-title">The whole gang</h2>
-      <p class="cats-gallery-intro"><%= cats.length %> cats, each with their own little habits.</p>
+      <h2 id="gallery-title" class="cats-section-title">All cats</h2>
       <div class="cats-grid">
         <% cats.forEach((cat) => { %>
           <article class="cats-card" id="cat-<%= cat.id %>" data-cat-id="<%= cat.id %>" aria-labelledby="name-<%= cat.id %>">
@@ -93,7 +88,7 @@
               </ul>
               <p class="cats-description"><%= cat.description %></p>
               <p class="cats-favorite"><strong>Favorite thing:</strong> <%= cat.favoriteThing %></p>
-              <a class="cats-adopt-link" href="<%= cat.adoptionUrl %>" aria-label="See if you are qualified to adopt <%= cat.name %>">See if you are qualified</a>
+              <a class="cats-adopt-link" href="<%= cat.adoptionUrl %>" aria-label="Apply to adopt <%= cat.name %>">Apply to adopt</a>
             </div>
           </article>
         <% }); %>
@@ -101,7 +96,7 @@
     </section>
 
     <footer class="cats-footer">
-      <p class="cats-demo-note">This is a student project. Names, ages, sexes, and personalities are fictional; these are not real adoption listings.</p>
+      <p class="cats-demo-note">These adoption listings are fictional.</p>
       <p class="cats-photo-credit">Cat photos from <a href="https://thecatapi.com/">TheCatAPI</a>.</p>
     </footer>
   </main>

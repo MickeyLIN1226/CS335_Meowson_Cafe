@@ -4,7 +4,11 @@ const cats = require("./cats");
 
 const router = express.Router();
 
-async function firstPhoto(cat) {
+const photoUrls = new Map();
+
+async function getPhoto(cat) {
+  if (photoUrls.has(cat.imageId)) return photoUrls.get(cat.imageId);
+
   try {
     const response = await fetch(`https://api.thecatapi.com/v1/images/${cat.imageId}`, {
       headers: process.env.CAT_API_KEY ? { "x-api-key": process.env.CAT_API_KEY } : {},
@@ -12,7 +16,8 @@ async function firstPhoto(cat) {
     });
     if (response.ok) {
       const photo = await response.json();
-      if (photo.id === cat.imageId && /^https:\/\/cdn2?\.thecatapi\.com\/images\//.test(photo.url)) {
+      if (photo.id === cat.imageId && photo.url?.startsWith("https://")) {
+        photoUrls.set(cat.imageId, photo.url);
         return photo.url;
       }
     }
@@ -23,11 +28,11 @@ async function firstPhoto(cat) {
 }
 
 router.get("/cats", async (req, res) => {
-  const profiles = cats.map(cat => ({
+  const profiles = await Promise.all(cats.map(async cat => ({
     ...cat,
+    imageUrl: await getPhoto(cat),
     adoptionUrl: `/adoption?catId=${encodeURIComponent(cat.id)}`
-  }));
-  profiles[0].imageUrl = await firstPhoto(profiles[0]);
+  })));
   res.render(path.join(__dirname, "gallery.ejs"), { cats: profiles });
 });
 

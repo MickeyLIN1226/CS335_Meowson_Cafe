@@ -47,8 +47,6 @@
 }
 
 .cats-eyebrow,
-.cats-intro,
-.cats-gallery-intro,
 .cats-summary {
   margin: 0;
   color: var(--cats-muted);
