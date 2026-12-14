@@ -1,0 +1,29 @@
+body {
+  background-image: url("/images/cat_background.jpg");
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.info h1 {
+  display: inline;
+  font-style: italic;
+  font-weight: bold;
+  font-size: clamp(2rem, 6vw, 5rem);
+}
+
+.info span {
+  font-size: clamp(1rem, 2vw, 1.75rem);
+  font-weight: bold;
+}

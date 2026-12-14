@@ -4,20 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adoption Application</title>
-    <link rel="stylesheet" href="/adoption/adoption.css">
+
+    <link rel="stylesheet" href="/adoption.css">
+    <link rel="stylesheet" href="/home/header.css">
+
 </head>
 
 <body>
 
-    <header>
-        <h1>MeowsonCafe</h1>
+  <!-- Header applied to each page -->
+  <header class="site_header">
+    <nav class="nav-links">
+      <a href="/" class="logo">
+        <img src="/images/meowsonCafeLogo.png" alt="logo">
+      </a>
+      <a href="/cats">Our Cats</a>
+      <a href="/menu">Menu</a>
+      <a href="/adoption">Adopt Today</a>
+    </nav>
+  </header>
+
+    <div class="info">
+
+            <header class="topPage">
+        <p>Meowson Cafe</p>
+        <h1>Cat Adoption Application</h1>
         <p>Give a furry friend their forever home!</p>
-    </header>
+             </header>
 
-    <main>
-        <h2>Cat Adoption Application</h2>
-        <p>Please complete the form below to apply for adoption.</p>
-
+          <main>
+    
         <form id="adoptionForm" action="/adopt" method="POST">
 
             <fieldset class="form">
@@ -63,6 +79,8 @@
 
             <br>
 
+            <br>
+
             <label for="reason">
                 Why do you want to adopt?<br>
             </label>
@@ -74,7 +92,7 @@
                 cols="50"
             ></textarea>
 
-            <br>
+            <br> <br>
 
             <label for="catId">Which cat would you like to adopt?</label>
 
@@ -85,7 +103,7 @@
                 placeholder="Enter the cat's name"
             >
 
-            <br>
+            <br> <br>
 
             <label for="catExperience">
                 Do you have experience with cats?
@@ -110,6 +128,8 @@
     </main>
 
     <script src="/adoption/adoption.js"></script>
+
+    </div>
 
 </body>
 </html>

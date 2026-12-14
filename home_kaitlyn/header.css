@@ -1,0 +1,50 @@
+.site_header {
+    background-color: rgb(207, 142, 153, 0.5);
+    padding: 0 20px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    font-size: clamp(1.2rem, 2vw, 2rem);
+    padding: 0px 20px;
+    font-style: italic;
+    color: #735d54;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: rgb(165, 120, 128);
+}
+
+.logo {
+    margin-right: auto;
+    padding: 2px;
+}
+
+.logo img {
+    display: block;
+    height: 100px;
+}
+
+body {
+    background: rgb(255, 231, 235);
+    margin: 0;
+    color: #4b332b;
+}
+
+.info {
+    padding: 10px;
+    margin: 10px;
+}
+
+h1 {
+    color: rgb(65, 36, 36);
+    font-style: italic;
+}
+

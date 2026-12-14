@@ -8,7 +8,7 @@ const app = express();
 app.set("view engine", "ejs");
 
 
-// Home (changed)
+// Home
 app.get("/", (req, res) => res.redirect("/index"));
 app.get("/index", (req, res) => {
   res.sendFile("home_kaitlyn/index.html", { root: __dirname });
@@ -26,6 +26,12 @@ app.get("/menu", (req, res) => {
     res.render("../menu_katherine/menu");
 });
 
+//Adoption
+app.get("/adoption", (req, res) => {
+  res.render("../form_adesola/adoption");
+});
+
+app.use("/adoption", express.static("form_adesola"));
 
 
 app.use((err, req, res, next) => {
