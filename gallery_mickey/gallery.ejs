@@ -7,9 +7,9 @@
   <link rel="stylesheet" href="/gallery_mickey/gallery.css">
   <link rel="stylesheet" href="/home/header.css">
 
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap" rel="stylesheet">
 
   <script src="/gallery_mickey/gallery.js" defer></script>
 </head>
@@ -37,7 +37,7 @@
       <% cats.forEach((cat, index) => { %>
         <article class="cats-slide" data-cat-id="<%= cat.id %>" <%- index === 0 ? "" : "hidden" %>>
           <div class="cats-photo">
-            <img class="cats-slide-image" src="<%= cat.imageUrl %>" alt="Portrait of <%= cat.name %>" width="300" loading="<%= index === 0 ? 'eager' : 'lazy' %>">
+            <img src="<%= cat.imageUrl %>" alt="Portrait of <%= cat.name %>" width="300" loading="<%= index === 0 ? 'eager' : 'lazy' %>">
           </div>
           <div class="cats-slide-content">
             <h2 class="cats-name"><%= cat.name %></h2>
@@ -65,7 +65,7 @@
         <% cats.forEach((cat) => { %>
           <article class="cats-card" data-cat-id="<%= cat.id %>" aria-labelledby="name-<%= cat.id %>">
             <div class="cats-photo">
-              <img class="cats-card-image" src="<%= cat.imageUrl %>" alt="Portrait of <%= cat.name %>" width="240" loading="lazy">
+              <img src="<%= cat.imageUrl %>" alt="Portrait of <%= cat.name %>" width="240" loading="lazy">
             </div>
             <div class="cats-card-content">
               <h3 class="cats-name" id="name-<%= cat.id %>"><%= cat.name %></h3>

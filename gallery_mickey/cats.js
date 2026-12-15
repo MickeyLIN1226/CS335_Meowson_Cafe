@@ -1,4 +1,3 @@
-// These are fictional cafe profiles. Each photo keeps the same TheCatAPI image ID.
 module.exports = [
   {
     id: "mochi",
