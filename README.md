@@ -1,6 +1,6 @@
 # Meowson Cafe
 
-**Submitted by:** Katherine Alvarenga (kalvare3)
+**Submitted by:** Tsz Yu Lin (tylinab)
 
 **Group Members:** Katherine Alvarenga (kalvare3), Kaitlyn Vu (kaitlynv), Tsz Yu Lin (tylinab), Adesola Adekoga (aadekoga)
 
