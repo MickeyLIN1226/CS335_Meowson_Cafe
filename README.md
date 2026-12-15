@@ -1,20 +1,17 @@
 # Meowson Cafe
 
-Requires Node.js 20 or newer.
+**Submitted by:** Katherine Alvarenga (kalvare3)
 
-```sh
-npm install
-npm start
-```
+**Group Members:** Katherine Alvarenga (kalvare3), Kaitlyn Vu (kaitlynv), Tsz Yu Lin (tylinab), Adesola Adekoga (aadekoga)
 
-Open http://localhost:3000/. The menu is at `/menu`, [Mickey's gallery](gallery_mickey/README.md)
-at `/cats`, and the [adoption form](form_adesola/README.md) at `/adoption`.
+**App Description:** Website for Meowson Cafe, a cat cafe that includes a gallery of cats available for adoption, a food and drinks menu, and an adoption application form.
 
-Kaitlyn's home page, and css styling are under [`home_kaitlyn/`](home_kaitlyn).
-- includes header styling for each page
-- additional css styling for adoption page and titles for each section
+**YouTube Video Link:** https://youtu.be/29nRhoT7a8o 
 
-## MongoDB
+**APIs:** https://thecatapi.com/
 
-To save applications, copy `.env.example` to `.env`, set `MONGODB_URI`, and restart the server.
-For a local MongoDB instance, use `MONGODB_URI=mongodb://127.0.0.1:27017/meowson_cafe`.
+**Contact Email:** kalvare3@terpmail.umd.edu
+
+**Deployed App Link:** https://cs335-meowson-cafe.onrender.com
+
+
